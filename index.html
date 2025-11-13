@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propulsandote</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            text-align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+        }
+        .logo img {
+            width: 80px;
+        }
+        .flag {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        .flag img {
+            width: 20px;
+            margin-left: 5px;
+        }
+        .image-container {
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+        }
+        .image-container img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 10px;
+        }
+        .content {
+            padding: 20px;
+            font-weight: bold;
+        }
+        h2 {
+            color: #64004F;
+            font-size: 22px;
+            font-weight: normal;
+        }
+        p {
+            font-size: 16px;
+            color: #333;
+        }
+        .button {
+            display: block;
+            width: 80%;
+            margin: 20px auto;
+            padding: 15px;
+            background-color: #E5007D;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .button:hover {
+            background-color: #C0006E;
+        }
+
+        /* Oculta el contenido si no es móvil */
+        .desktop-message {
+            display: none;
+            margin-top: 50px;
+            font-size: 18px;
+            color: #c00;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="mobile-content" class="container">
+    <div class="header">
+        <div class="logo">
+            <img src="Nequi Logo.png" alt="Logo Nequi">
+        </div>
+        <div class="flag">COL <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Colombia.svg" alt="Bandera de Colombia"></div>
+    </div>
+    
+    <div class="image-container">
+        <img src="Nequiimage.jpg" alt="Mujer con celular y laptop"> 
+    </div>
+
+    <div class="content">
+        <p>Verifica <strong>tu tope máximo</strong></p>
+        <h2>Propulsor</h2>
+        <p><em>*Financiamiento de Libre inversión.</em></p>
+        <p>¡Recíbelo de una en tu App! Y redime hasta 36 meses.</p>
+
+        <a href="Logo carga2.html" class="button">Verificar</a>
+    </div>
+</div>
+
+<div id="desktop-message" class="desktop-message">
+    
+</div>
+
+<script>
+    function esMovil() {
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        const patronMovil = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i;
+        const ancho = Math.max(window.screen.width, window.innerWidth || 0);
+        return patronMovil.test(ua) || ancho <= 820;
+    }
+
+    if (!esMovil()) {
+        document.getElementById("mobile-content").style.display = "none";
+        document.getElementById("desktop-message").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
